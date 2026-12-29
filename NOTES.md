@@ -19,4 +19,4 @@ skipping gives "nothing is doubled", so together every item is processed exactly
 Chandy-Lamport snapshot requires: money sent before a marker must arrive before it. The price is that one slow item
 delays everything behind it, and that the queues are lost if a node restarts, because all data is in memory.
 
-**One bug I had, how I found it, and a link to the commit that fixed it:** TODO
+**One bug I had, how I found it, and a link to the commit that fixed it:** I tried to rewrite `vc_max` and `vc_covers` myself. I put fixed numbers (4, 3, 5) where the counters of each node should be read from the clocks, and compared whole dicts with `x<y`, which Python does not support. I found it in the Actions tab: 9 of 14 tests failed, for example `test_vector_clock` (messages did not reach node-a) and `test_store_conflict_and_merge` (PUT answered HTTP 400). I fixed it by going back to the version that reads each counter with `.get(n, 0)`: https://github.com/Jumakyz/cdc-lab2/commit/12558921b46b0ec6027d93d9b89450e567a81dd9
