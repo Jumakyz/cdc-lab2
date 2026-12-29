@@ -77,21 +77,13 @@ def receive(sender, first, items):
 # ---------- Vector clocks: a dict {node: counter}, a missing node means 0 ----------
 
 def vc_max(x, y):
-    result = {}
-    for n in x.keys() | y.keys():
-        a = 4            # число узла n в часах x, а если его нет, то 0
-        b = 3            # то же самое для часов y
-        result[n] = 5    # большее из a и b
-    return result
+    return {n: max(x.get(n, 0), y.get(n, 0)) for n in x.keys() | y.keys()}
 
 
 def vc_covers(x, y):
-    for n in y:
-        a = 4              # число узла n в часах x, а если его нет, то 0
-        b = 3              # число узла n в часах y
-        if x<y:            # в x число меньше, чем в y
-            return False
-    return True
+    """True if every counter in x is at least as large as in y: x is equal to y or after it."""
+    return all(x.get(n, 0) >= count for n, count in y.items())
+
 
 
 # ---------- Parts 1-3: chat ----------
