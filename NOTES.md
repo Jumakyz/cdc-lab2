@@ -1,6 +1,6 @@
 # Notes
 
-Team: TODO your name (and partner name)
+Team: Zhumakyz Kazakbay
 
 **How to run my image:** the three nodes need each other's names, so start them with the given `compose.yml`
 (replace `<SHA>` with the full SHA of the last commit on `main`):
